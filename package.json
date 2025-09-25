@@ -1,0 +1,28 @@
+{
+	"name": "simplexpress",
+	"module": "index.ts",
+	"type": "module",
+	"private": true,
+	"scripts": {
+		"start": "bun run src/server.ts",
+		"dev": "bun run --watch src/server.ts",
+		"build": "tsc --noEmit",
+		"lint": "biome check",
+		"lint:fix": "biome check --write",
+		"typecheck": "tsc --noEmit",
+		"check": "bun run typecheck && bun run lint"
+	},
+	"devDependencies": {
+		"@types/bun": "latest",
+		"@types/express": "^5.0.3"
+	},
+	"peerDependencies": {
+		"typescript": "^5"
+	},
+	"dependencies": {
+		"@biomejs/biome": "^2.2.4",
+		"chalk": "^5.6.2",
+		"express": "^5.1.0",
+		"zod": "^4.1.11"
+	}
+}
