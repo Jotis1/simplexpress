@@ -134,8 +134,18 @@ export class RouteDiscoverer {
 			return "";
 		}
 
+		// Filter out directories wrapped in parentheses
+		const filteredParts = pathParts.filter((part) => {
+			return !(part.startsWith("(") && part.endsWith(")"));
+		});
+
+		// If no parts remain after filtering, return empty prefix
+		if (filteredParts.length === 0) {
+			return "";
+		}
+
 		// Join with '/' and ensure it starts with '/'
-		const prefix = `/${pathParts.join("/")}`;
+		const prefix = `/${filteredParts.join("/")}`;
 		return prefix;
 	}
 
